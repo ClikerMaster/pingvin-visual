@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Функции - Pingvin Visual</title>
+    <title>Все функции - Pingvin Visual</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
 </head>
@@ -16,29 +16,80 @@
 
     <div class="wrapper">
         <header class="header-small">
-            <h1>Функции мода</h1>
-            <a href="index.html" class="btn back-btn">← На главную</a>
+            <h1>Все функции мода</h1>
+            <a href="index.html" class="btn back-btn">← Назад</a>
         </header>
 
         <main class="features-grid">
+            <!-- HUD -->
             <div class="feature-card">
-                <h3>📊 HUD и Интерфейс</h3>
-                <p>Target HUD, броня, комбо-счетчик, FPS, координаты, таймеры зелий, кастомные прицелы и многое другое. Полностью настраивается через меню.</p>
+                <h3>📊 HUD (Интерфейс)</h3>
+                <ul>
+                    <li><b>Target HUD:</b> Показывает ник, здоровье и броню цели под прицелом.</li>
+                    <li><b>Armor HUD:</b> Иконки твоей брони и её прочность.</li>
+                    <li><b>Watermark:</b> Название мода в углу экрана.</li>
+                    <li><b>FPS & Ping:</b> Счётчик кадров и задержка до сервера.</li>
+                    <li><b>Clock:</b> Часы (реальное или игровое время).</li>
+                    <li><b>Coordinates:</b> Координаты, биом и направление.</li>
+                    <li><b>Keystrokes:</b> Нажатые клавиши WASD, мышь и CPS (клики в секунду).</li>
+                    <li><b>Item Counter:</b> Счётчик предмета в руке.</li>
+                    <li><b>Potion Timers:</b> Таймеры зелий с полосками.</li>
+                    <li><b>Saturation:</b> Отображение скрытой сытости.</li>
+                    <li><b>Reach Display:</b> Дистанция последнего удара.</li>
+                    <li><b>Totem Counter:</b> Счётчик сработавших тотемов.</li>
+                    <li><b>Combo Counter:</b> Счётчик серии попаданий (x2, x5...).</li>
+                    <li><b>Damage Numbers:</b> Всплывающие числа урона.</li>
+                </ul>
             </div>
 
-            <div class="feature-card">
-                <h3>⚔️ PvP Инструменты</h3>
-                <p>Счетчики перлов, стрел и гэпплов. Щит-статус, продвинутый прицел (подсветка хитбокса), метки на игроков, авто-лив при смерти.</p>
-            </div>
-
+            <!-- Визуал -->
             <div class="feature-card">
                 <h3>✨ Визуальные эффекты</h3>
-                <p>Линии скорости (Speed Lines), кастомный Fullbright, отключение огня на экране (No Fire), Zoom, настройка цветов всех элементов.</p>
+                <ul>
+                    <li><b>Speed Lines:</b> Линии скорости по краям экрана при беге.</li>
+                    <li><b>Fullbright:</b> Полная яркость (ночное зрение без зелья).</li>
+                    <li><b>No Fire:</b> Убирает огонь с экрана, чтобы не мешал.</li>
+                    <li><b>Custom Crosshair:</b> Свой прицел (точка, крест, круг).</li>
+                    <li><b>Zoom:</b> Приближение камеры по зажатию клавиши.</li>
+                    <li><b>Custom Menu:</b> Изменение главного меню игры.</li>
+                </ul>
             </div>
 
+            <!-- PvP -->
+            <div class="feature-card">
+                <h3>⚔️ PvP Функции</h3>
+                <ul>
+                    <li><b>Advanced Crosshair:</b> Прицел краснеет при наведении на хитбокс.</li>
+                    <li><b>Combat Item HUD:</b> Счётчики перлов, стрел и гэпплов.</li>
+                    <li><b>Shield Status:</b> Подсветка иконки щита (готов/кулдаун).</li>
+                    <li><b>Система друзей:</b> Добавление ников. При ударе друга выводится предупреждение.</li>
+                    <li><b>Звуки критов:</b> Замена звука критического удара (свои звуки).</li>
+                    <li><b>Auto Leave:</b> Автоматический выход при смерти.</li>
+                </ul>
+            </div>
+
+            <!-- PvE -->
             <div class="feature-card">
                 <h3>👹 PvE и Утилиты</h3>
-                <p>Отображение здоровья мобов, уведомления о редком дропе, метки координат (Waypoints), бинды на предметы и команды, профили конфигов.</p>
+                <ul>
+                    <li><b>Mob Health:</b> Здоровье моба под прицелом.</li>
+                    <li><b>Rare Drop:</b> Уведомление со звуком при дропе алмазов/незерита.</li>
+                    <li><b>Waypoints:</b> Сохранение меток по координатам (видно сквозь стены).</li>
+                    <li><b>Pocket Pearl:</b> Бросок эндер-перла по клавише.</li>
+                    <li><b>Item Binds:</b> Использование предметов (зелий/ловушек) по клавише.</li>
+                    <li><b>Command Binds:</b> Выполнение команд по клавише (например, /spawn).</li>
+                </ul>
+            </div>
+
+            <!-- Настройки -->
+            <div class="feature-card">
+                <h3>🎨 Настройки и Конфиги</h3>
+                <ul>
+                    <li><b>HUD Editor:</b> Перетаскивание элементов интерфейса мышкой.</li>
+                    <li><b>Настройка цветов:</b> Палитра (HSV) для изменения цветов меню и HUD.</li>
+                    <li><b>Профили:</b> Сохранение и загрузка настроек в отдельные файлы.</li>
+                    <li><b>Надпись Основателя:</b> Золотая надпись "★ ОСНОВАТЕЛЬ ★" над ником игроков Bad_Dog07 и _BABAAA_ZINA_.</li>
+                </ul>
             </div>
         </main>
 
