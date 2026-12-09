@@ -3,54 +3,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pingvin Visual - Визуальный мод</title>
+    <title>Pingvin Visual</title>
     <link rel="stylesheet" href="style.css">
-    <!-- Подключаем шрифт -->
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
+    <!-- Переключатель темы в правом верхнем углу -->
+    <label class="theme-switch">
+        <input type="checkbox" id="theme-toggle">
+        <span class="slider round"></span>
+    </label>
+
     <header>
-        <div class="header-content">
-            <div class="logo-container">
-                <!-- МЕСТО ДЛЯ ЛОГОТИПА -->
-                <img src="logo.png" alt="Pingvin Visual Logo" class="logo">
+        <div class="brand">
+            <!-- Логотип слева -->
+            <img src="logo.png" alt="Pingvin Visual Logo" class="logo">
+            <!-- Название и описание справа -->
+            <div class="brand-text">
+                <h1>Pingvin Visual</h1>
+                <p>Клиентский визуальный мод: HUD, эффекты, утилиты и PvP/PvE-функции.</p>
             </div>
-            <button id="theme-toggle" class="theme-btn" title="Сменить тему">
-                <span class="sun">☀️</span>
-                <span class="moon">🌙</span>
-            </button>
         </div>
     </header>
 
     <main>
-        <section class="hero">
-            <h1>Pingvin Visual</h1>
-            <p>Улучши свой игровой опыт с лучшими визуальными функциями, HUD-элементами и косметикой для Minecraft 1.21.11.</p>
-            <a href="https://github.com/ТВОЙ_НИК/pingvin-visual/releases" class="download-btn">Скачать мод</a>
-        </section>
+        <!-- Кнопка скачивания -->
+        <div class="download-section">
+            <a href="https://github.com/clikermaster/pingvin-visual/releases" class="download-btn">Скачать мод</a>
+        </div>
 
+        <!-- Анимированный слайдер со скриншотами -->
         <section class="screenshots">
             <h2>Скриншоты</h2>
-            <div class="gallery">
-                <!-- МЕСТА ДЛЯ СКРИНШОТОВ -->
-                <img src="screen_moda1.png" alt="Скриншот 1" class="screenshot-img">
-                <img src="screen_moda2.png" alt="Скриншот 2" class="screenshot-img">
-                <img src="screen_moda3.png" alt="Скриншот 3" class="screenshot-img">
-                <img src="screen_moda4.png" alt="Скриншот 4" class="screenshot-img">
-                <img src="screen_moda5.png" alt="Скриншот 5" class="screenshot-img">
-                <img src="screen_moda6.png" alt="Скриншот 6" class="screenshot-img">
+            <div class="carousel-container">
+                <div class="carousel-track" id="carousel">
+                    <img src="screen_moda1.png" alt="Скриншот 1">
+                    <img src="screen_moda2.png" alt="Скриншот 2">
+                    <img src="screen_moda3.png" alt="Скриншот 3">
+                    <img src="screen_moda4.png" alt="Скриншот 4">
+                    <img src="screen_moda5.png" alt="Скриншот 5">
+                    <img src="screen_moda6.png" alt="Скриншот 6">
+                </div>
             </div>
         </section>
 
+        <!-- Разработчик -->
         <section class="developer">
             <h2>Разработчик</h2>
             <div class="dev-card">
-                <!-- МЕСТО ДЛЯ ФОТО РАЗРАБОТЧИКА -->
                 <img src="razrab.png" alt="ClikerMaster" class="dev-photo">
                 <div class="dev-info">
                     <h3>ClikerMaster</h3>
-                    <p>Создатель Pingvin Visual. Энтузиаст и просто хороший человек.</p>
+                    <p>Создатель Pingvin Visual.</p>
                 </div>
             </div>
         </section>
