@@ -9,10 +9,14 @@
 </head>
 <body>
 
-    <label class="theme-switch">
-        <input type="checkbox" id="theme-toggle">
-        <span class="slider round"></span>
-    </label>
+    <!-- Блок с переключателем и подписью -->
+    <div class="theme-container">
+        <label class="theme-switch">
+            <input type="checkbox" id="theme-toggle">
+            <span class="slider round"></span>
+        </label>
+        <span class="theme-label">Смена темы</span>
+    </div>
 
     <div class="wrapper">
         <header class="brand">
@@ -26,12 +30,18 @@
         <main>
             <section class="hero">
                 <h2>Твой новый взгляд на игру</h2>
-                <p>Pingvin Visual — это мощный клиентский мод, который преображает интерфейс и визуальную составляющую игры. Мы собрали всё самое лучшее: от настраиваемого HUD и крутых визуальных эффектов до продвинутых PvP-инструментов и уникальной косметики. Мод полностью клиентский, безопасен и не требует установки на сервер.</p>
+                <p>Pingvin Visual — это мощный клиентский мод, который преображает интерфейс и визуальную составляющую игры. Мы собрали всё самое лучшее: от настраиваемого HUD и крутых визуальных эффектов до продвинутых PvP-инструментов и уникальной косметики.</p>
             </section>
 
             <div class="buttons-group">
                 <a href="https://github.com/clikermaster/pingvin-visual/releases" class="btn primary-btn">Скачать мод</a>
                 <a href="features.html" class="btn secondary-btn">Все функции</a>
+            </div>
+
+            <!-- Ссылки на Telegram -->
+            <div class="social-links">
+                <a href="https://t.me/clikermaster" target="_blank" class="btn tg-btn">Telegram Канал</a>
+                <a href="https://t.me/ClikerMaster_bot" target="_blank" class="btn tg-btn">Telegram Бот</a>
             </div>
 
             <section class="screenshots">
@@ -50,13 +60,14 @@
             
             <section class="developer">
                 <h2>Разработчик</h2>
-                <div class="dev-card">
+                <!-- Теперь карточка кликабельная и ведет на developer.html -->
+                <a href="developer.html" class="dev-card">
                     <img src="razrab.png" alt="Фото" class="dev-photo">
                     <div class="dev-info">
                         <h3>ClikerMaster</h3>
-                        <p>Создатель Pingvin Visual.</p>
+                        <p>Нажми, чтобы посмотреть профиль →</p>
                     </div>
-                </div>
+                </a>
             </section>
         </main>
 
