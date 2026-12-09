@@ -260,7 +260,6 @@ a.dev-card:hover {
     box-shadow: 0 10px 30px rgba(0,0,0,0.1);
 }
 
-/* Скин 1111x1111 будет уменьшен до 400px в ширину */
 .dev-skin {
     width: 100%;
     max-width: 400px;
@@ -293,30 +292,31 @@ footer {
     opacity: 0.6;
 }
 
-/* Контейнер темы (Ползунок + Текст) */
+/* Контейнер темы (ИСПРАВЛЕНО: текст строго под ползунком) */
 .theme-container {
     position: fixed;
     top: 20px;
     right: 20px;
     display: flex;
-    flex-direction: column;
-    align-items: center;
+    flex-direction: column; /* Ставит элементы друг под другом */
+    align-items: center;    /* Центрирует по горизонтали */
     z-index: 100;
     background: var(--card);
-    padding: 12px;
-    border-radius: 15px;
+    padding: 10px 15px;
+    border-radius: 12px;
     border: 1px solid var(--border);
     box-shadow: 0 4px 10px rgba(0,0,0,0.2);
 }
 
 .theme-label {
-    font-size: 0.75rem;
-    margin-top: 6px;
+    font-size: 0.7rem;
+    margin-top: 5px; /* Отступ сверху (от ползунка) */
     font-weight: bold;
     color: var(--accent);
     text-align: center;
+    display: block;  /* Занимает всю ширину */
+    width: 100%;
     text-transform: uppercase;
-    letter-spacing: 1px;
 }
 
 .theme-switch {
@@ -359,5 +359,5 @@ input:checked + .slider:before { transform: translateX(22px); }
     .social-links { flex-direction: column; }
     .features-grid { grid-template-columns: 1fr; }
     .header-small { flex-direction: column; gap: 15px; text-align: center; }
-    .theme-container { top: 10px; right: 10px; padding: 8px; }
+    .theme-container { top: 10px; right: 10px; padding: 8px 10px; }
 }
