@@ -292,38 +292,42 @@ footer {
     opacity: 0.6;
 }
 
-/* Контейнер темы (ИСПРАВЛЕНО: текст строго под ползунком) */
+/* =========================================
+   ИСПРАВЛЕННЫЙ БЛОК ТЕМЫ
+   ========================================= */
 .theme-container {
     position: fixed;
     top: 20px;
     right: 20px;
     display: flex;
-    flex-direction: column; /* Ставит элементы друг под другом */
-    align-items: center;    /* Центрирует по горизонтали */
-    z-index: 100;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     background: var(--card);
-    padding: 10px 15px;
+    padding: 12px 15px;
     border-radius: 12px;
     border: 1px solid var(--border);
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    z-index: 9999;
+    width: 85px; /* Фиксированная ширина, чтобы текст не убегал */
 }
 
 .theme-label {
-    font-size: 0.7rem;
-    margin-top: 5px; /* Отступ сверху (от ползунка) */
-    font-weight: bold;
+    font-size: 0.65rem;
+    font-weight: 700;
     color: var(--accent);
-    text-align: center;
-    display: block;  /* Занимает всю ширину */
-    width: 100%;
     text-transform: uppercase;
+    margin-top: 8px;
+    text-align: center;
+    line-height: 1.2;
 }
 
 .theme-switch {
     position: relative;
     display: inline-block;
     width: 50px;
-    height: 28px;
+    height: 26px;
+    margin: 0 auto; /* Центрируем ползунок внутри контейнера */
 }
 
 .theme-switch input { opacity: 0; width: 0; height: 0; }
@@ -340,7 +344,7 @@ footer {
 .slider:before {
     position: absolute;
     content: "";
-    height: 20px; width: 20px;
+    height: 18px; width: 18px;
     left: 4px; bottom: 4px;
     background-color: white;
     transition: .4s;
@@ -348,7 +352,7 @@ footer {
 }
 
 input:checked + .slider { background-color: var(--accent); }
-input:checked + .slider:before { transform: translateX(22px); }
+input:checked + .slider:before { transform: translateX(24px); }
 
 /* Мобильная версия */
 @media (max-width: 768px) {
@@ -359,5 +363,5 @@ input:checked + .slider:before { transform: translateX(22px); }
     .social-links { flex-direction: column; }
     .features-grid { grid-template-columns: 1fr; }
     .header-small { flex-direction: column; gap: 15px; text-align: center; }
-    .theme-container { top: 10px; right: 10px; padding: 8px 10px; }
+    .theme-container { top: 10px; right: 10px; padding: 8px 10px; width: auto; }
 }
