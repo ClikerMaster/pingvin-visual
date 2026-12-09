@@ -18,70 +18,68 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // --- 2. Управление каруселью ---
-    const carousel = document.getElementById('carousel');
+    const track = document.getElementById('carousel');
     const dots = document.querySelectorAll('.dot');
     let currentIndex = 0;
-    const totalSlides = 6;
     let autoScrollInterval;
 
-    // Функция обновления активной точки
-    function updateDots() {
-        dots.forEach((dot, index) => {
-            if (index === currentIndex) {
-                dot.classList.add('active');
-            } else {
-                dot.classList.remove('active');
-            }
-        });
-    }
+    if (track) {
+        // Функция обновления активной точки
+        const updateDots = () => {
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentIndex);
+            });
+        };
 
-    // Функция перелистывания
-    function scrollToSlide(index) {
-        if (index >= totalSlides) currentIndex = 0;
-        else if (index < 0) currentIndex = totalSlides - 1;
-        else currentIndex = index;
+        // Функция перелистывания
+        const scrollToSlide = (index) => {
+            const images = track.querySelectorAll('img');
+            if (images.length === 0) return;
 
-        carousel.scrollTo({
-            left: carousel.clientWidth * currentIndex,
-            behavior: 'smooth'
-        });
-        updateDots();
-    }
+            if (index >= images.length) currentIndex = 0;
+            else if (index < 0) currentIndex = images.length - 1;
+            else currentIndex = index;
 
-    // Глобальные функции для кнопок HTML
-    window.moveSlide = function(direction) {
-        scrollToSlide(currentIndex + direction);
-        resetAutoScroll();
-    };
+            // Скроллим ровно на ширину одной картинки
+            track.scrollTo({
+                left: images[currentIndex].offsetLeft - track.offsetLeft,
+                behavior: 'smooth'
+            });
+            updateDots();
+        };
 
-    window.setSlide = function(index) {
-        scrollToSlide(index);
-        resetAutoScroll();
-    };
+        // Глобальные функции для кнопок (вызываются из HTML)
+        window.moveSlide = (direction) => {
+            scrollToSlide(currentIndex + direction);
+            resetAutoScroll();
+        };
 
-    // Авто-прокрутка
-    function startAutoScroll() {
-        autoScrollInterval = setInterval(() => {
-            scrollToSlide(currentIndex + 1);
-        }, 4000); // 4000 мс = 4 секунды
-    }
+        window.setSlide = (index) => {
+            scrollToSlide(index);
+            resetAutoScroll();
+        };
 
-    function resetAutoScroll() {
-        clearInterval(autoScrollInterval);
-        startAutoScroll();
-    }
+        // Авто-прокрутка
+        const startAutoScroll = () => {
+            autoScrollInterval = setInterval(() => {
+                scrollToSlide(currentIndex + 1);
+            }, 4000);
+        };
 
-    if (carousel) {
+        const resetAutoScroll = () => {
+            clearInterval(autoScrollInterval);
+            startAutoScroll();
+        };
+
         startAutoScroll();
     }
 
     // --- 3. Тест звуков ---
     window.playSound = function(fileName) {
-        // Воспроизводим звук
         let audio = new Audio(fileName);
         audio.play().catch(error => {
-            console.error("Ошибка воспроизведения звука. Убедись, что файл загружен на GitHub:", fileName, error);
-            alert("Не удалось воспроизвести звук. Убедись, что файл " + fileName + " загружен в репозиторий.");
+            console.error("Ошибка загрузки звука:", error);
+            alert("Не удалось воспроизвести звук " + fileName + ". Убедись, что файл загружен на GitHub и имеет правильное расширение (.mp3).");
         });
     };
 });
