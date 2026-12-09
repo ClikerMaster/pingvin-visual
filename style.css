@@ -1,21 +1,19 @@
 :root {
-    /* Светлая тема (по умолчанию) */
-    --bg-color: #f4f6f9;
-    --text-color: #333333;
-    --accent-color: #00a8ff;
-    --card-bg: #ffffff;
-    --border-color: #e0e0e0;
-    --shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    /* Светлая тема */
+    --bg-color: #ffffff;
+    --text-color: #000000;
+    --accent-color: #0026ff; /* Ярко-синий как на референсе */
+    --card-bg: #f0f0f0;
+    --border-color: #cccccc;
 }
 
 [data-theme="dark"] {
-    /* Темная тема */
-    --bg-color: #0E0F13;       /* Фон из твоего мода */
+    /* Темная тема из референса */
+    --bg-color: #000000;
     --text-color: #ffffff;
-    --accent-color: #55C8FF;   /* Акцентный цвет из мода */
-    --card-bg: #1B1C22;        /* Цвет карточек из мода */
-    --border-color: #2C2D36;
-    --shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    --accent-color: #0026ff;
+    --card-bg: #111111;
+    --border-color: #333333;
 }
 
 * {
@@ -23,118 +21,110 @@
     padding: 0;
     box-sizing: border-box;
     font-family: 'Montserrat', sans-serif;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    transition: background-color 0.3s, color 0.3s;
 }
 
 body {
     background-color: var(--bg-color);
     color: var(--text-color);
-    line-height: 1.6;
-}
-
-/* Шапка */
-header {
-    padding: 20px 40px;
-    border-bottom: 1px solid var(--border-color);
-}
-
-.header-content {
-    max-width: 1200px;
-    margin: 0 auto;
+    min-height: 100vh;
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
+}
+
+/* Шапка (Логотип и текст) */
+header {
+    padding: 50px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.brand {
+    display: flex;
     align-items: center;
+    gap: 30px;
+    max-width: 800px;
 }
 
 .logo {
-    height: 50px; /* Размер логотипа можно будет поменять */
+    width: 150px; /* Размер логотипа */
     border-radius: 8px;
 }
 
-/* Кнопка смены темы */
-.theme-btn {
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    color: var(--text-color);
-    padding: 10px 15px;
-    border-radius: 20px;
-    cursor: pointer;
-    font-size: 1.2rem;
-    box-shadow: var(--shadow);
-}
-
-.theme-btn:hover {
-    transform: scale(1.05);
-}
-
-[data-theme="light"] .sun { display: none; }
-[data-theme="dark"] .moon { display: none; }
-
-/* Главный экран (Hero) */
-.hero {
-    text-align: center;
-    padding: 80px 20px;
-}
-
-.hero h1 {
-    font-size: 3rem;
+.brand-text h1 {
     color: var(--accent-color);
-    margin-bottom: 20px;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
 }
 
-.hero p {
+.brand-text p {
     font-size: 1.2rem;
-    max-width: 600px;
-    margin: 0 auto 30px auto;
-    opacity: 0.8;
+    opacity: 0.9;
+}
+
+/* Кнопка скачивания */
+.download-section {
+    text-align: center;
+    margin-bottom: 60px;
 }
 
 .download-btn {
     display: inline-block;
     background-color: var(--accent-color);
-    color: #000;
-    padding: 15px 40px;
+    color: #ffffff;
+    padding: 15px 60px;
     font-size: 1.2rem;
     font-weight: bold;
     text-decoration: none;
-    border-radius: 30px;
-    box-shadow: var(--shadow);
+    border-radius: 12px; /* Скругленные углы как ты просил */
+    transition: transform 0.2s, opacity 0.2s;
 }
 
 .download-btn:hover {
-    opacity: 0.8;
+    transform: scale(1.05);
+    opacity: 0.9;
 }
 
-/* Секция скриншотов */
+/* Секция скриншотов (Карусель) */
 .screenshots {
-    padding: 60px 20px;
-    max-width: 1200px;
-    margin: 0 auto;
+    text-align: center;
+    padding: 0 20px 60px 20px;
 }
 
 .screenshots h2 {
-    text-align: center;
-    margin-bottom: 40px;
+    margin-bottom: 30px;
     font-size: 2rem;
 }
 
-.gallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 20px;
-}
-
-.screenshot-img {
-    width: 100%;
-    height: auto;
+.carousel-container {
+    max-width: 800px;
+    margin: 0 auto;
+    overflow: hidden;
     border-radius: 12px;
-    box-shadow: var(--shadow);
-    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
 }
 
-/* Секция разработчика */
+.carousel-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory; /* Привязка к картинкам */
+    scroll-behavior: smooth;
+    scrollbar-width: none; /* Скрываем скроллбар в Firefox */
+}
+
+.carousel-track::-webkit-scrollbar {
+    display: none; /* Скрываем скроллбар в Chrome */
+}
+
+.carousel-track img {
+    min-width: 100%;
+    scroll-snap-align: center;
+    object-fit: cover;
+}
+
+/* Карточка разработчика */
 .developer {
-    padding: 60px 20px;
+    padding: 40px 20px;
     max-width: 800px;
     margin: 0 auto;
     text-align: center;
@@ -143,20 +133,17 @@ header {
 .dev-card {
     background-color: var(--card-bg);
     border: 1px solid var(--border-color);
-    border-radius: 16px;
+    border-radius: 12px;
     padding: 30px;
     display: flex;
     align-items: center;
-    justify-content: center;
     gap: 30px;
-    box-shadow: var(--shadow);
-    margin-top: 30px;
-    text-align: left;
+    margin-top: 20px;
 }
 
 .dev-photo {
-    width: 120px;
-    height: 120px;
+    width: 100px;
+    height: 100px;
     border-radius: 50%;
     object-fit: cover;
     border: 3px solid var(--accent-color);
@@ -164,24 +151,67 @@ header {
 
 .dev-info h3 {
     color: var(--accent-color);
-    margin-bottom: 10px;
-    font-size: 1.5rem;
+    margin-bottom: 5px;
 }
 
 /* Подвал */
 footer {
+    margin-top: auto;
     text-align: center;
-    padding: 30px;
-    margin-top: 40px;
+    padding: 20px;
     border-top: 1px solid var(--border-color);
     opacity: 0.6;
 }
 
-/* Адаптив для мобилок */
+/* Переключатель темы (Ползунок) */
+.theme-switch {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+    z-index: 100;
+}
+
+.theme-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #555;
+    transition: .4s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+/* Когда включена светлая тема */
+input:checked + .slider {
+    background-color: var(--accent-color);
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+/* Мобильная адаптация */
 @media (max-width: 768px) {
-    .dev-card {
-        flex-direction: column;
-        text-align: center;
-    }
-    .hero h1 { font-size: 2rem; }
+    .brand { flex-direction: column; text-align: center; }
+    .dev-card { flex-direction: column; text-align: center; }
 }
