@@ -9,31 +9,40 @@
 </head>
 <body>
 
-    <!-- Переключатель темы в правом верхнем углу -->
+    <!-- Переключатель темы -->
     <label class="theme-switch">
         <input type="checkbox" id="theme-toggle">
         <span class="slider round"></span>
     </label>
 
     <header>
-        <div class="brand">
-            <!-- Логотип слева -->
-            <img src="logo.png" alt="Pingvin Visual Logo" class="logo">
-            <!-- Название и описание справа -->
-            <div class="brand-text">
-                <h1>Pingvin Visual</h1>
-                <p>Клиентский визуальный мод: HUD, эффекты, утилиты и PvP/PvE-функции.</p>
+        <div class="container">
+            <div class="brand">
+                <!-- Логотип 290х290 -->
+                <img src="logo.png" alt="Pingvin Visual Logo" class="logo">
+                
+                <div class="brand-text">
+                    <h1>Pingvin Visual</h1>
+                    <p class="desc-short">Клиентский визуальный мод для Minecraft 1.21.11.</p>
+                </div>
             </div>
         </div>
     </header>
 
-    <main>
-        <!-- Кнопка скачивания -->
-        <div class="download-section">
-            <a href="https://github.com/clikermaster/pingvin-visual/releases" class="download-btn">Скачать мод</a>
+    <main class="container">
+        <!-- Большое описание -->
+        <section class="hero">
+            <h2>Твой новый взгляд на игру</h2>
+            <p>Pingvin Visual — это мощный клиентский мод, который преображает интерфейс и визуальную составляющую игры. Мы собрали всё самое лучшее: от настраиваемого HUD и крутых визуальных эффектов до продвинутых PvP-инструментов и уникальной косметики. Мод полностью клиентский, безопасен и не требует установки на сервер.</p>
+        </section>
+
+        <!-- Кнопки -->
+        <div class="buttons-group">
+            <a href="https://github.com/clikermaster/pingvin-visual/releases" class="btn primary-btn">Скачать мод</a>
+            <a href="features.html" class="btn secondary-btn">Список функций</a>
         </div>
 
-        <!-- Анимированный слайдер со скриншотами -->
+        <!-- Слайдер скриншотов -->
         <section class="screenshots">
             <h2>Скриншоты</h2>
             <div class="carousel-container">
@@ -47,22 +56,12 @@
                 </div>
             </div>
         </section>
-
-        <!-- Разработчик -->
-        <section class="developer">
-            <h2>Разработчик</h2>
-            <div class="dev-card">
-                <img src="razrab.png" alt="ClikerMaster" class="dev-photo">
-                <div class="dev-info">
-                    <h3>ClikerMaster</h3>
-                    <p>Создатель Pingvin Visual.</p>
-                </div>
-            </div>
-        </section>
     </main>
 
     <footer>
-        <p>&copy; 2026 Pingvin Visual. Все права защищены.</p>
+        <div class="container">
+            <p>&copy; 2026 Pingvin Visual. Автор: ClikerMaster.</p>
+        </div>
     </footer>
 
     <script src="script.js"></script>
