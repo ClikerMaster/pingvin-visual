@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pingvin Visual</title>
-    <link rel="stylesheet" href="style.css">
+    <!-- ?v=3 заставляет браузер скачать новый CSS -->
+    <link rel="stylesheet" href="style.css?v=3">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -45,8 +46,8 @@
             <section class="screenshots">
                 <h2>Скриншоты</h2>
                 <div class="carousel-wrapper">
-                    <!-- Стрелка влево -->
-                    <button class="carousel-btn prev" onclick="moveSlide(-1)">&#10094;</button>
+                    <!-- Кнопки со стилями прямо в HTML, чтобы точно были синими и круглыми -->
+                    <button class="carousel-btn prev" onclick="moveSlide(-1)" style="border-radius: 50%; border: none; background: #0026ff; color: white; width: 50px; height: 50px; font-size: 20px; cursor: pointer; position: absolute; left: 15px; z-index: 10; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">&#10094;</button>
                     
                     <div class="carousel-container">
                         <div class="carousel-track" id="carousel">
@@ -59,11 +60,9 @@
                         </div>
                     </div>
 
-                    <!-- Стрелка вправо -->
-                    <button class="carousel-btn next" onclick="moveSlide(1)">&#10095;</button>
+                    <button class="carousel-btn next" onclick="moveSlide(1)" style="border-radius: 50%; border: none; background: #0026ff; color: white; width: 50px; height: 50px; font-size: 20px; cursor: pointer; position: absolute; right: 15px; z-index: 10; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">&#10095;</button>
                 </div>
                 
-                <!-- Точки для переключения -->
                 <div class="carousel-dots" id="dots-container">
                     <span class="dot active" onclick="setSlide(0)"></span>
                     <span class="dot" onclick="setSlide(1)"></span>
@@ -91,6 +90,7 @@
         </footer>
     </div>
 
-    <script src="script.js"></script>
+    <!-- ?v=3 заставляет браузер скачать новый JS -->
+    <script src="script.js?v=3"></script>
 </body>
 </html>
