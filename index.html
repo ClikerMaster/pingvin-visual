@@ -33,8 +33,7 @@
             </section>
 
             <div class="buttons-group">
-                <!-- ИЗМЕНЕНО ТУТ: ссылка на zip-файл и атрибут download -->
-                <a href="https://github.com/clikermaster/pingvin-visual/raw/main/PingvinVisual_v1.zip" download class="btn primary-btn">Скачать мод</a>
+                <a href="https://github.com/clikermaster/pingvin-visual/releases/download/v1.0/PingvinVisual_v1.zip" download class="btn primary-btn">Скачать мод</a>
                 <a href="features.html" class="btn secondary-btn">Все функции</a>
             </div>
 
@@ -45,15 +44,33 @@
 
             <section class="screenshots">
                 <h2>Скриншоты</h2>
-                <div class="carousel-container">
-                    <div class="carousel-track" id="carousel">
-                        <img src="screen_moda1.png" alt="Скриншот 1">
-                        <img src="screen_moda2.png" alt="Скриншот 2">
-                        <img src="screen_moda3.png" alt="Скриншот 3">
-                        <img src="screen_moda4.png" alt="Скриншот 4">
-                        <img src="screen_moda5.png" alt="Скриншот 5">
-                        <img src="screen_moda6.png" alt="Скриншот 6">
+                <div class="carousel-wrapper">
+                    <!-- Стрелка влево -->
+                    <button class="carousel-btn prev" onclick="moveSlide(-1)">&#10094;</button>
+                    
+                    <div class="carousel-container">
+                        <div class="carousel-track" id="carousel">
+                            <img src="screen_moda1.png" alt="Скриншот 1">
+                            <img src="screen_moda2.png" alt="Скриншот 2">
+                            <img src="screen_moda3.png" alt="Скриншот 3">
+                            <img src="screen_moda4.png" alt="Скриншот 4">
+                            <img src="screen_moda5.png" alt="Скриншот 5">
+                            <img src="screen_moda6.png" alt="Скриншот 6">
+                        </div>
                     </div>
+
+                    <!-- Стрелка вправо -->
+                    <button class="carousel-btn next" onclick="moveSlide(1)">&#10095;</button>
+                </div>
+                
+                <!-- Точки для переключения -->
+                <div class="carousel-dots" id="dots-container">
+                    <span class="dot active" onclick="setSlide(0)"></span>
+                    <span class="dot" onclick="setSlide(1)"></span>
+                    <span class="dot" onclick="setSlide(2)"></span>
+                    <span class="dot" onclick="setSlide(3)"></span>
+                    <span class="dot" onclick="setSlide(4)"></span>
+                    <span class="dot" onclick="setSlide(5)"></span>
                 </div>
             </section>
             
