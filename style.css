@@ -138,7 +138,7 @@ body {
 .tg-btn:hover { background-color: #1E8BC3; }
 
 /* ================================
-   КАРУСЕЛЬ (СКРИНШОТЫ)
+   КАРУСЕЛЬ (СКРИНШОТЫ) - ИСПРАВЛЕНО
    ================================ */
 .screenshots { margin-bottom: 50px; }
 .screenshots h2 { margin-bottom: 20px; text-align: center; }
@@ -177,28 +177,31 @@ body {
     color: transparent;
 }
 
-/* Стрелки */
+/* Круглые синие кнопки со стрелками */
 .carousel-btn {
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: var(--accent);
     color: white;
     border: none;
-    font-size: 2rem;
-    padding: 15px;
+    font-size: 1.5rem;
     cursor: pointer;
     position: absolute;
     z-index: 10;
     border-radius: 50%;
-    transition: background-color 0.3s;
     display: flex;
     align-items: center;
     justify-content: center;
     width: 50px;
     height: 50px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: transform 0.2s, background-color 0.2s;
 }
 
-.carousel-btn:hover { background-color: var(--accent); }
-.carousel-btn.prev { left: 10px; }
-.carousel-btn.next { right: 10px; }
+.carousel-btn:hover { 
+    transform: scale(1.1);
+    background-color: #1E8BC3;
+}
+.carousel-btn.prev { left: 15px; }
+.carousel-btn.next { right: 15px; }
 
 /* Точки (Пагинация) */
 .carousel-dots {
@@ -224,7 +227,7 @@ body {
    ТЕСТ ЗВУКОВ
    ================================ */
 .sound-test-card {
-    grid-column: 1 / -1; /* Растягиваем на 2 колонки */
+    grid-column: 1 / -1;
 }
 
 .sound-test-card p {
@@ -248,11 +251,9 @@ body {
     min-width: 120px;
 }
 
-.sound-btn:hover {
-    opacity: 0.8;
-}
+.sound-btn:hover { opacity: 0.8; }
 
-/* Разработчик (Кликабельный) */
+/* Разработчик */
 .developer { margin-bottom: 40px; }
 .developer h2 { text-align: center; margin-bottom: 20px; }
 
@@ -367,18 +368,13 @@ a.dev-card:hover {
     max-width: 700px;
 }
 
-/* Стили для ссылок внутри описания */
 .dev-desc a {
     color: var(--accent);
     text-decoration: none;
     font-weight: bold;
     transition: color 0.2s;
 }
-
-.dev-desc a:hover {
-    text-decoration: underline;
-    opacity: 0.8;
-}
+.dev-desc a:hover { text-decoration: underline; opacity: 0.8; }
 
 /* Подвал */
 footer {
@@ -389,9 +385,7 @@ footer {
     opacity: 0.6;
 }
 
-/* =========================================
-   БЛОК ТЕМЫ
-   ========================================= */
+/* Блок темы */
 .theme-container {
     position: fixed;
     top: 20px;
@@ -462,7 +456,6 @@ input:checked + .slider:before { transform: translateX(24px); }
     .header-small { flex-direction: column; gap: 15px; text-align: center; }
     .theme-container { top: 10px; right: 10px; padding: 8px 10px; width: auto; }
     
-    /* Карусель на телефонах */
     .carousel-btn { width: 35px; height: 35px; font-size: 1rem; }
     .carousel-track img { height: 250px; }
 }
