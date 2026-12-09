@@ -34,7 +34,6 @@
         .screenshots { margin-bottom: 50px; width: 100%; }
         .screenshots h2 { margin-bottom: 20px; text-align: center; }
         
-        /* Контейнер для карусели, чтобы кнопки стояли ровно */
         .carousel-wrapper { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; margin-bottom: 15px; }
         .carousel-container { width: 100%; border-radius: 15px; overflow: hidden; border: 1px solid var(--border); background: #000; }
         .carousel-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
@@ -97,6 +96,7 @@
             </section>
 
             <div class="buttons-group">
+                <!-- РАБОЧАЯ ССЫЛКА НА СКАЧИВАНИЕ -->
                 <a href="https://github.com/clikermaster/pingvin-visual/raw/main/PingvinVisual_v1.zip" download class="btn primary-btn">Скачать мод</a>
                 <a href="features.html" class="btn secondary-btn">Все функции</a>
             </div>
@@ -109,7 +109,6 @@
             <section class="screenshots">
                 <h2>Скриншоты</h2>
                 <div class="carousel-wrapper">
-                    <!-- СТИЛИ ПРЯМО В КНОПКЕ -->
                     <button onclick="moveSlide(-1)" style="position: absolute; left: 10px; z-index: 10; width: 50px; height: 50px; border-radius: 50%; background-color: #4169ff; color: white; border: none; font-size: 20px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.5);">&#10094;</button>
                     
                     <div class="carousel-container">
