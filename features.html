@@ -29,10 +29,6 @@
         .sound-buttons { display: flex; gap: 15px; flex-wrap: wrap; margin-top: 15px; margin-bottom: 20px; }
         .sound-btn { padding: 10px 20px; font-size: 1rem; flex: 1; min-width: 120px; }
         
-        /* Плеер для проверки звука */
-        .audio-checker { margin-top: 15px; padding: 10px; background: rgba(0,0,0,0.2); border-radius: 10px; font-size: 0.9rem; }
-        .audio-checker audio { width: 100%; margin-top: 10px; }
-        
         footer { margin-top: auto; text-align: center; padding-top: 20px; border-top: 1px solid var(--border); opacity: 0.6; }
         
         .theme-container { position: fixed; top: 20px; right: 20px; display: flex; flex-direction: column; align-items: center; background: var(--card); padding: 12px 15px; border-radius: 12px; border: 1px solid var(--border); z-index: 9999; width: 85px; }
@@ -67,7 +63,7 @@
         </header>
 
         <main class="features-grid">
-            <!-- ТВОИ КАРТОЧКИ ФУНКЦИЙ -->
+            <!-- HUD -->
             <div class="feature-card">
                 <h3>📊 HUD (Интерфейс)</h3>
                 <ul>
@@ -88,6 +84,7 @@
                 </ul>
             </div>
 
+            <!-- Визуал -->
             <div class="feature-card">
                 <h3>✨ Визуальные эффекты</h3>
                 <ul>
@@ -100,6 +97,7 @@
                 </ul>
             </div>
 
+            <!-- PvP -->
             <div class="feature-card">
                 <h3>⚔️ PvP Функции</h3>
                 <ul>
@@ -112,6 +110,7 @@
                 </ul>
             </div>
 
+            <!-- PvE -->
             <div class="feature-card">
                 <h3>👹 PvE и Утилиты</h3>
                 <ul>
@@ -120,10 +119,10 @@
                     <li><b>Waypoints:</b> Сохранение меток по координатам (видно сквозь стены).</li>
                     <li><b>Pocket Pearl:</b> Бросок эндер-перла по клавише.</li>
                     <li><b>Item Binds:</b> Использование предметов (зелий/ловушек) по клавише.</li>
-                    <li><b>Command Binds:</b> Выполнение команд по клавише (например, /spawn).</li>
                 </ul>
             </div>
 
+            <!-- Настройки -->
             <div class="feature-card">
                 <h3>🎨 Настройки и Конфиги</h3>
                 <ul>
@@ -143,12 +142,6 @@
                     <button class="btn sound-btn" onclick="playSound('zvukkassa.ogg')">Звук кассы</button>
                     <button class="btn sound-btn" onclick="playSound('zvuklitvina.ogg')">Звук Литвина</button>
                     <button class="btn sound-btn" onclick="playSound('taxi.ogg')">Такси</button>
-                </div>
-                
-                <!-- ПЛЕЕР ДЛЯ ПРОВЕРКИ -->
-                <div class="audio-checker">
-                    <p><b>Проверка загрузки (для тебя):</b> Если плеер ниже не играет или показывает 0:00, значит файл <code>apple_pay.ogg</code> не загружен на GitHub.</p>
-                    <audio controls src="apple_pay.ogg"></audio>
                 </div>
             </div>
         </main>
@@ -182,7 +175,7 @@
             let audio = new Audio(filename);
             audio.play().catch(error => {
                 console.error("Ошибка при воспроизведении файла:", filename, error);
-                alert("Не удалось проиграть звук. Проверь нижний плеер на странице. Если он не играет — файла нет на GitHub.");
+                alert("Не удалось проиграть звук.");
             });
         }
     </script>
