@@ -9,16 +9,38 @@
         :root { --bg: linear-gradient(135deg, #ffffff 0%, #e0eafc 100%); --text: #111111; --accent: #0026ff; --card: #ffffff; --border: #dddddd; }
         [data-theme="dark"] { --bg: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #000000); --text: #ffffff; --accent: #4169ff; --card: #161616; --border: #333333; }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; transition: color 0.3s, border-color 0.3s; }
-        body { background: var(--bg); background-size: 300% 300%; animation: gradientBG 15s ease infinite; color: var(--text); min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
+        
+        /* Фон и частицы */
+        body { 
+            background: var(--bg); 
+            background-size: 300% 300%; 
+            animation: gradientBG 15s ease infinite; 
+            color: var(--text); 
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center;
+            overflow-x: hidden;
+        }
         @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
         
-        .wrapper { width: 100%; max-width: 1000px; padding: 40px 20px; display: flex; flex-direction: column; flex: 1; }
-        .brand { display: flex; align-items: center; gap: 30px; background: var(--card); padding: 30px; border-radius: 20px; border: 1px solid var(--border); margin-bottom: 40px; }
+        #particles-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1; /* Позади всего контента */
+            pointer-events: none; /* Чтобы не мешать кликам */
+        }
+
+        .wrapper { width: 100%; max-width: 1000px; padding: 40px 20px; display: flex; flex-direction: column; flex: 1; position: relative; z-index: 1; }
+        .brand { display: flex; align-items: center; gap: 30px; background: var(--card); padding: 30px; border-radius: 20px; border: 1px solid var(--border); margin-bottom: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); backdrop-filter: blur(5px); }
         .logo { width: 290px; height: 290px; object-fit: cover; border-radius: 15px; background-color: #333; color: transparent; }
         .brand-text h1 { color: var(--accent); font-size: 3.5rem; line-height: 1.1; margin-bottom: 10px; }
         .desc-short { font-size: 1.2rem; opacity: 0.8; }
         
-        .hero { background: var(--card); padding: 30px; border-radius: 20px; border: 1px solid var(--border); margin-bottom: 30px; }
+        .hero { background: var(--card); padding: 30px; border-radius: 20px; border: 1px solid var(--border); margin-bottom: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); backdrop-filter: blur(5px); }
         .hero h2 { color: var(--accent); margin-bottom: 15px; }
         .hero p { font-size: 1.1rem; line-height: 1.6; }
         
@@ -33,26 +55,24 @@
         
         .screenshots { margin-bottom: 50px; width: 100%; }
         .screenshots h2 { margin-bottom: 20px; text-align: center; }
-        
         .carousel-wrapper { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; margin-bottom: 15px; }
-        .carousel-container { width: 100%; border-radius: 15px; overflow: hidden; border: 1px solid var(--border); background: #000; }
+        .carousel-container { width: 100%; border-radius: 15px; overflow: hidden; border: 1px solid var(--border); background: #000; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
         .carousel-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
         .carousel-track::-webkit-scrollbar { display: none; }
         .carousel-track img { min-width: 100%; height: 450px; object-fit: cover; scroll-snap-align: center; background-color: #222; color: transparent; }
-        
         .carousel-dots { display: flex; justify-content: center; gap: 10px; }
         .dot { width: 12px; height: 12px; background-color: #555; border-radius: 50%; cursor: pointer; transition: 0.3s; }
         .dot.active { background-color: var(--accent); transform: scale(1.2); }
         
         .developer h2 { text-align: center; margin-bottom: 20px; }
-        a.dev-card { display: flex; align-items: center; gap: 20px; background: var(--card); padding: 25px; border-radius: 20px; border: 1px solid var(--border); justify-content: center; text-decoration: none; color: var(--text); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        a.dev-card { display: flex; align-items: center; gap: 20px; background: var(--card); padding: 25px; border-radius: 20px; border: 1px solid var(--border); justify-content: center; text-decoration: none; color: var(--text); box-shadow: 0 10px 30px rgba(0,0,0,0.1); backdrop-filter: blur(5px); }
         a.dev-card:hover { transform: translateY(-5px); border-color: var(--accent); }
         .dev-photo { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent); background-color: #333; }
         .dev-info h3 { color: var(--accent); margin-bottom: 5px; font-size: 1.5rem; }
         
         footer { margin-top: auto; text-align: center; padding-top: 20px; border-top: 1px solid var(--border); opacity: 0.6; }
         
-        .theme-container { position: fixed; top: 20px; right: 20px; display: flex; flex-direction: column; align-items: center; background: var(--card); padding: 12px 15px; border-radius: 12px; border: 1px solid var(--border); z-index: 9999; width: 85px; }
+        .theme-container { position: fixed; top: 20px; right: 20px; display: flex; flex-direction: column; align-items: center; background: var(--card); padding: 12px 15px; border-radius: 12px; border: 1px solid var(--border); z-index: 9999; width: 85px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
         .theme-label { font-size: 0.65rem; font-weight: 700; color: var(--accent); text-transform: uppercase; margin-top: 8px; text-align: center; }
         .theme-switch { position: relative; display: inline-block; width: 50px; height: 26px; }
         .theme-switch input { opacity: 0; width: 0; height: 0; }
@@ -71,6 +91,9 @@
     </style>
 </head>
 <body>
+
+    <!-- ФОН С ЧАСТИЦАМИ -->
+    <canvas id="particles-bg"></canvas>
 
     <div class="theme-container">
         <label class="theme-switch">
@@ -96,7 +119,6 @@
             </section>
 
             <div class="buttons-group">
-                <!-- РАБОЧАЯ ССЫЛКА НА СКАЧИВАНИЕ -->
                 <a href="https://github.com/clikermaster/pingvin-visual/raw/main/PingvinVisual_v1.zip" download class="btn primary-btn">Скачать мод</a>
                 <a href="features.html" class="btn secondary-btn">Все функции</a>
             </div>
@@ -154,6 +176,7 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            // Тема
             const themeToggle = document.getElementById('theme-toggle');
             const htmlElement = document.documentElement;
             const savedTheme = localStorage.getItem('theme');
@@ -169,6 +192,7 @@
                 localStorage.setItem('theme', newTheme);
             });
 
+            // Карусель
             const track = document.getElementById('carousel');
             const dots = document.querySelectorAll('.dot');
             let currentIndex = 0;
@@ -206,6 +230,63 @@
 
                 autoScrollInterval = setInterval(() => scrollToSlide(currentIndex + 1), 4000);
             }
+
+            // ФОН С ЧАСТИЦАМИ
+            const canvas = document.getElementById('particles-bg');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 2.5 + 1; // Размер частиц
+                    this.speedX = Math.random() * 1 - 0.5; // Скорость по X
+                    this.speedY = Math.random() * 1 - 0.5; // Скорость по Y
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    if (this.x > canvas.width) this.x = 0;
+                    else if (this.x < 0) this.x = canvas.width;
+                    if (this.y > canvas.height) this.y = 0;
+                    else if (this.y < 0) this.y = canvas.height;
+                }
+                draw() {
+                    // Цвет частиц (синеватый, под цвет акцента сайта)
+                    ctx.fillStyle = 'rgba(65, 105, 255, 0.4)';
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            function initParticles() {
+                particles = [];
+                const particleCount = 80; // Количество частиц
+                for (let i = 0; i < particleCount; i++) {
+                    particles.push(new Particle());
+                }
+            }
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < particles.length; i++) {
+                    particles[i].update();
+                    particles[i].draw();
+                }
+                requestAnimationFrame(animateParticles);
+            }
+
+            initParticles();
+            animateParticles();
         });
     </script>
 </body>
