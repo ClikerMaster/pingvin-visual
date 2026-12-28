@@ -1,85 +1,29 @@
-document.addEventListener('DOMContentLoaded', () => {
-    // --- 1. Переключение темы ---
-    const themeToggle = document.getElementById('theme-toggle');
-    const htmlElement = document.documentElement;
-    
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme) {
-        htmlElement.setAttribute('data-theme', savedTheme);
-        if (savedTheme === 'light') themeToggle.checked = true;
-    } else {
-        htmlElement.setAttribute('data-theme', 'dark');
-    }
-
-    themeToggle.addEventListener('change', () => {
-        const newTheme = themeToggle.checked ? 'light' : 'dark';
-        htmlElement.setAttribute('data-theme', newTheme);
-        localStorage.setItem('theme', newTheme);
+(() => {
+  const root = document.documentElement;
+  const button = document.getElementById('theme-toggle');
+  const stored = localStorage.getItem('pv-theme');
+  const preferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  root.dataset.theme = stored || preferred;
+  function refresh() {
+    if (!button) return;
+    const dark = root.dataset.theme === 'dark';
+    button.querySelector('.theme-icon').textContent = dark ? '☾' : '☀';
+    button.querySelector('.theme-text').textContent = dark ? 'Тёмная' : 'Светлая';
+    button.setAttribute('aria-label', dark ? 'Включить светлую тему' : 'Включить тёмную тему');
+  }
+  refresh();
+  if (button) button.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('pv-theme', root.dataset.theme);
+    refresh();
+  });
+  document.querySelectorAll('img').forEach(img => {
+    img.addEventListener('error', () => {
+      img.classList.add('missing-image');
+      if (img.classList.contains('hero-logo')) {
+        const fallback = img.parentElement.querySelector('.logo-fallback');
+        if (fallback) fallback.style.display = 'block';
+      }
     });
-
-    // --- 2. Управление каруселью ---
-    const track = document.getElementById('carousel');
-    const dots = document.querySelectorAll('.dot');
-    let currentIndex = 0;
-    let autoScrollInterval;
-
-    if (track) {
-        // Функция обновления активной точки
-        const updateDots = () => {
-            dots.forEach((dot, index) => {
-                dot.classList.toggle('active', index === currentIndex);
-            });
-        };
-
-        // Функция перелистывания
-        const scrollToSlide = (index) => {
-            const images = track.querySelectorAll('img');
-            if (images.length === 0) return;
-
-            if (index >= images.length) currentIndex = 0;
-            else if (index < 0) currentIndex = images.length - 1;
-            else currentIndex = index;
-
-            // Скроллим ровно на ширину одной картинки
-            track.scrollTo({
-                left: images[currentIndex].offsetLeft - track.offsetLeft,
-                behavior: 'smooth'
-            });
-            updateDots();
-        };
-
-        // Глобальные функции для кнопок (вызываются из HTML)
-        window.moveSlide = (direction) => {
-            scrollToSlide(currentIndex + direction);
-            resetAutoScroll();
-        };
-
-        window.setSlide = (index) => {
-            scrollToSlide(index);
-            resetAutoScroll();
-        };
-
-        // Авто-прокрутка
-        const startAutoScroll = () => {
-            autoScrollInterval = setInterval(() => {
-                scrollToSlide(currentIndex + 1);
-            }, 4000);
-        };
-
-        const resetAutoScroll = () => {
-            clearInterval(autoScrollInterval);
-            startAutoScroll();
-        };
-
-        startAutoScroll();
-    }
-
-    // --- 3. Тест звуков ---
-    window.playSound = function(fileName) {
-        let audio = new Audio(fileName);
-        audio.play().catch(error => {
-            console.error("Ошибка загрузки звука:", error);
-            alert("Не удалось воспроизвести звук " + fileName + ". Убедись, что файл загружен на GitHub и имеет правильное расширение (.mp3).");
-        });
-    };
-});
+  });
+})();
